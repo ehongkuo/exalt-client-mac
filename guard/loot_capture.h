@@ -33,12 +33,12 @@ enum { LOOT_HOOK_COUNT = 6 };
 static NativeHook loot_hooks[LOOT_HOOK_COUNT];
 /* Return addresses (checked at install): the Damage handler's call into the damage method, and the
  * Update handler's call into remove-object for each dropped id. Other callers remove projectiles. */
-#define LOOT_DAMAGE_CALLER 0x92658fUL
-#define LOOT_DROP_CALLER 0x936072UL
-/* Mobs' damage method is an override (0x980ac0) that calls the base one we hook from here, so the
+#define LOOT_DAMAGE_CALLER 0x1fb29afUL
+#define LOOT_DROP_CALLER 0x1fc8d82UL
+/* Mobs' damage method is an override (0x15fd940) that calls the base one we hook from here, so the
  * real caller (your shot, the Damage handler) is one frame up. */
-#define LOOT_OVERRIDE 0x980ac0UL
-#define LOOT_OVERRIDE_CALLER 0x980aecUL
+#define LOOT_OVERRIDE 0x15fd940UL
+#define LOOT_OVERRIDE_CALLER 0x15fd96cUL
 
 static LootRing loot_ring;
 static LootHits loot_hits;
@@ -349,7 +349,7 @@ static void loot_newtick_observed(void *self, void *message, const void *info) {
 static void loot_install(void *player) {
     if (loot_attempted || !loot_prepared || !loot_file || !guard_ok) return;
     if (!in_nexus || !map_ok || map_unknown_logged || !player) return;
-    /* NewTick is the death guard's update method (0x936da0). With the death guard on, let it hook first
+    /* NewTick is the death guard's update method (0x1fcd7f0). With the death guard on, let it hook first
      * and run ours inside its hook: a second patch on the same entry would fail the prologue check. */
     int chain = 0;
 #ifdef EXALT_CLIENT_FATAL
@@ -359,7 +359,7 @@ static void loot_install(void *player) {
      * index=6) until the game restarts; share one hook between both if that toggle turns out common. */
 #endif
     loot_attempted = 1;
-    static const unsigned char via_rax[] = {0xff, 0x90, 0x28, 6, 0, 0}, via_rbx[] = {0xff, 0x93, 0x28, 6, 0, 0};
+    static const unsigned char via_rax[] = {0xff, 0x90, 0xd8, 8, 0, 0}, via_rbx[] = {0xff, 0x93, 0xd8, 8, 0, 0};
     if (memcmp((void *)(loot_base + NOTIFY_CALLER - 6), via_rax, 6) || memcmp((void *)(loot_base + NOTIFY_CALLER_ALT - 6), via_rbx, 6) ||
         memcmp((void *)(loot_base + LOOT_DAMAGE_CALLER - 6), via_rbx, 6)) { loot_refuse("caller_bytes"); return; }
     const unsigned char *drop_call = (const unsigned char *)(loot_base + LOOT_DROP_CALLER - 5);   /* call rel32 */
