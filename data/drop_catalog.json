@@ -3,7 +3,7 @@
   "site": "RealmEye",
   "url": "https://www.realmeye.com",
   "note": "Dungeons, mobs and drops from RealmEye; ids and sprites from the game data.",
-  "built": "2026-11-21"
+  "built": "2026-12-07"
  },
  "dungeons": [
   {
@@ -546,6 +546,22 @@
     "0x159e",
     "0x159f",
     "0x15a0",
+    "0x8e8c",
+    "0x8e8d",
+    "0x8e8e",
+    "0x8e8f",
+    "0x8e90",
+    "0x8e91",
+    "0x8e97",
+    "0x8e9a",
+    "0x8e9b",
+    "0x8e9c",
+    "0x8e9d",
+    "0x8e9e",
+    "0x8e9f",
+    "0x8ea0",
+    "0x8ea1",
+    "0x8ea2",
     "0xb270",
     "0xb272",
     "0xb274",
@@ -2211,9 +2227,6 @@
     "0x55e5",
     "0x55e6",
     "0x55ec",
-    "0x55ed",
-    "0x55ee",
-    "0x55ef",
     "0x55f0",
     "0x55f3",
     "0x55f4",
@@ -2382,6 +2395,11 @@
     "0x8729",
     "0x872b",
     "0x872d",
+    "0x9b86",
+    "0x9b87",
+    "0x9b88",
+    "0x9b90",
+    "0x9b9e",
     "0xaabf",
     "0xac77",
     "0xac79",
@@ -3709,9 +3727,6 @@
       "0x43fa",
       "0x43fb",
       "0x55ec",
-      "0x55ed",
-      "0x55ee",
-      "0x55ef",
       "0x5670",
       "0x5682",
       "0x5e25",
@@ -3725,6 +3740,11 @@
       "0x86b5",
       "0x86b6",
       "0x86d6",
+      "0x9b86",
+      "0x9b87",
+      "0x9b88",
+      "0x9b90",
+      "0x9b9e",
       "0xb00f",
       "0xb027",
       "0xb030",
@@ -3744,12 +3764,14 @@
       "0x43fa",
       "0x43fb",
       "0x55ec",
-      "0x55ed",
-      "0x55ee",
-      "0x55ef",
       "0x5670",
       "0x5682",
       "0x5e25",
+      "0x9b86",
+      "0x9b87",
+      "0x9b88",
+      "0x9b90",
+      "0x9b9e",
       "0xb00f",
       "0xb027",
       "0xb030",
@@ -8104,6 +8126,9 @@
   {
    "name": "Cavecrawler Glowworm",
    "types": [
+    "0x8e9a",
+    "0x8e9b",
+    "0x8e9c",
     "0xb298",
     "0xb299",
     "0xb29a",
@@ -8121,6 +8146,9 @@
   {
    "name": "Cavecrawler Leech",
    "types": [
+    "0x8e9d",
+    "0x8e9e",
+    "0x8e9f",
     "0xb2b1",
     "0xb2b2",
     "0xb2b3",
@@ -8138,6 +8166,9 @@
   {
    "name": "Cavecrawler Maggot",
    "types": [
+    "0x8ea0",
+    "0x8ea1",
+    "0x8ea2",
     "0xb2b4",
     "0xb2b5",
     "0xb2b6",
@@ -15425,7 +15456,7 @@
    "name": "Guardian of the Lost Lands",
    "types": [
     "0x0d53",
-    "0x55ef"
+    "0x9b87"
    ],
    "realmeye": "guardian-of-the-lost-lands",
    "tiers": {},
@@ -17806,7 +17837,7 @@
    "name": "Knight of the Lost Lands",
    "types": [
     "0x0d52",
-    "0x55ee"
+    "0x9b88"
    ],
    "realmeye": "knight-of-the-lost-lands",
    "tiers": {},
@@ -19404,7 +19435,9 @@
   {
    "name": "Lord of the Lost Lands",
    "types": [
-    "0x55ec"
+    "0x55ec",
+    "0x9b90",
+    "0x9b9e"
    ],
    "realmeye": "lord-of-the-lost-lands",
    "tiers": {
@@ -20024,6 +20057,7 @@
     "0x4254",
     "0x4b68",
     "0x4b6b",
+    "0x4d2d",
     "0x5280",
     "0xaf74",
     "0xea6a"
@@ -20632,6 +20666,7 @@
   {
    "name": "Mushroom Berserker",
    "types": [
+    "0x8e90",
     "0xb2ae",
     "0xb510"
    ],
@@ -20685,6 +20720,7 @@
   {
    "name": "Mushroom Chieftain",
    "types": [
+    "0x8e8c",
     "0xb29c",
     "0xb504"
    ],
@@ -20698,6 +20734,7 @@
   {
    "name": "Mushroom Guardian",
    "types": [
+    "0x8e8e",
     "0xb274",
     "0xb50a"
    ],
@@ -20711,6 +20748,7 @@
   {
    "name": "Mushroom Keeper",
    "types": [
+    "0x8e8d",
     "0xb275",
     "0xb507"
    ],
@@ -20764,6 +20802,7 @@
   {
    "name": "Mushroom Shaman",
    "types": [
+    "0x8e91",
     "0xb2a0",
     "0xb513"
    ],
@@ -20787,6 +20826,7 @@
   {
    "name": "Mushroom Sorcerer",
    "types": [
+    "0x8e8f",
     "0xb29d",
     "0xb50d"
    ],
@@ -23977,7 +24017,7 @@
    "name": "Protection Crystal",
    "types": [
     "0x0d51",
-    "0x55ed"
+    "0x9b86"
    ],
    "realmeye": "protection-crystal",
    "tiers": {},
@@ -26993,6 +27033,7 @@
     "0x4243",
     "0x4252",
     "0x4b6b",
+    "0x4d2d",
     "0x5280",
     "0x7d6c",
     "0x7d6d",
@@ -28546,6 +28587,7 @@
   {
    "name": "Sporatic Mushroom",
    "types": [
+    "0x8e97",
     "0xb2ad",
     "0xb50f"
    ],
@@ -29865,6 +29907,7 @@
     "0x4252",
     "0x4b68",
     "0x4b6b",
+    "0x4d2d",
     "0x5280",
     "0xaf71",
     "0xaf74",
@@ -34760,7 +34803,8 @@
    "realmeye": "Cloak of Cubic Enigma",
    "types": [
     "0x15cc",
-    "0x4b6b"
+    "0x4b6b",
+    "0x4d2d"
    ]
   },
   {
@@ -35333,6 +35377,9 @@
    "kind": "mob",
    "realmeye": "Cavecrawler Glowworm",
    "types": [
+    "0x8e9a",
+    "0x8e9b",
+    "0x8e9c",
     "0xb298",
     "0xb299",
     "0xb29a",
@@ -35345,6 +35392,9 @@
    "kind": "mob",
    "realmeye": "Cavecrawler Leech",
    "types": [
+    "0x8e9d",
+    "0x8e9e",
+    "0x8e9f",
     "0xb2b1",
     "0xb2b2",
     "0xb2b3",
@@ -35357,6 +35407,9 @@
    "kind": "mob",
    "realmeye": "Cavecrawler Maggot",
    "types": [
+    "0x8ea0",
+    "0x8ea1",
+    "0x8ea2",
     "0xb2b4",
     "0xb2b5",
     "0xb2b6",
@@ -36200,6 +36253,7 @@
    "kind": "mob",
    "realmeye": "Mushroom Berserker",
    "types": [
+    "0x8e90",
     "0xb2ae",
     "0xb510"
    ]
@@ -36240,6 +36294,7 @@
    "kind": "mob",
    "realmeye": "Mushroom Chieftain",
    "types": [
+    "0x8e8c",
     "0xb29c",
     "0xb504"
    ]
@@ -36248,6 +36303,7 @@
    "kind": "mob",
    "realmeye": "Mushroom Guardian",
    "types": [
+    "0x8e8e",
     "0xb274",
     "0xb50a"
    ]
@@ -36256,6 +36312,7 @@
    "kind": "mob",
    "realmeye": "Mushroom Keeper",
    "types": [
+    "0x8e8d",
     "0xb275",
     "0xb507"
    ]
@@ -36296,6 +36353,7 @@
    "kind": "mob",
    "realmeye": "Mushroom Shaman",
    "types": [
+    "0x8e91",
     "0xb2a0",
     "0xb513"
    ]
@@ -36312,6 +36370,7 @@
    "kind": "mob",
    "realmeye": "Mushroom Sorcerer",
    "types": [
+    "0x8e8f",
     "0xb29d",
     "0xb50d"
    ]
@@ -36858,6 +36917,7 @@
    "kind": "mob",
    "realmeye": "Sporatic Mushroom",
    "types": [
+    "0x8e97",
     "0xb2ad",
     "0xb50f"
    ]
