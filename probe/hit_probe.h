@@ -29,13 +29,13 @@ static NativeHook probe_hooks[9];
 typedef void (*SendFunction)(void *,void *,const void *);
 static SendFunction send_original;
 /* Audited only for EXALT_GAME_SHA256 in damage_paths.json. */
-#define TERRAIN_NOTIFY_CALLER 0x1e1e9f5UL
-#define AREA_NOTIFY_CALLER 0x92be4eUL
-#define TERRAIN_SEND_CALLER 0x1e1ea20UL /* report helper tail-calls SendMessage */
-#define TERRAIN_SEND_TAIL 0x92970bUL
-#define AREA_SEND_CALLER 0x92bf10UL
-#define SEND_OFFSET 0x10bdf70UL
-#define INCOMING_HP_CALLER 0x91b925UL
+#define TERRAIN_NOTIFY_CALLER 0x100fba5UL
+#define AREA_NOTIFY_CALLER 0x1fbd54eUL
+#define TERRAIN_SEND_CALLER 0x100fbd0UL /* report helper tail-calls SendMessage */
+#define TERRAIN_SEND_TAIL 0x1fcb6bbUL
+#define AREA_SEND_CALLER 0x1fbd610UL
+#define SEND_OFFSET 0xc0b010UL
+#define INCOMING_HP_CALLER 0x1fb4665UL
 static _Atomic uintptr_t fatal_block_socket;
 static int probe_installed,probe_attempted;
 static char probe_main_key;
@@ -770,16 +770,16 @@ static int probe_setup(int install) {
 #else
     static const unsigned char send_prologue[]={0x55,0x48,0x89,0xe5,0x41,0x56,0x53,0x49,0x89,0xf6,0x48,0x89,0xfb,0x48,0x8b,0x47,0x28};
     /* New boundaries must match in full before ANY hook is installed. */
-    static const unsigned char terrain_report_call[]={0xe8,0x10,0xac,0xb0,0xfe};
-    static const unsigned char terrain_send_tail[]={0xe9,0x60,0x48,0x79,0x00};
-    static const unsigned char area_send_call[]={0xe8,0x60,0x20,0x79,0x00};
+    static const unsigned char terrain_report_call[]={0xe8,0x10,0xba,0xfb,0x00};
+    static const unsigned char terrain_send_tail[]={0xe9,0x50,0xf9,0xc3,0xfe};
+    static const unsigned char area_send_call[]={0xe8,0x00,0xda,0xc4,0xfe};
     if(memcmp((void*)(probe_game_base+TERRAIN_SEND_CALLER-5),terrain_report_call,5) ||
        memcmp((void*)(probe_game_base+TERRAIN_SEND_TAIL),terrain_send_tail,5) ||
        memcmp((void*)(probe_game_base+AREA_SEND_CALLER-5),area_send_call,5)){
         return probe_fail("report_boundary_bytes");
     }
     const uintptr_t sites[]={TERRAIN_NOTIFY_CALLER,AREA_NOTIFY_CALLER};
-    const unsigned char dispatches[][6]={{0xff,0x90,0x28,6,0,0},{0xff,0x93,0x28,6,0,0}};
+    const unsigned char dispatches[][6]={{0xff,0x90,0xd8,8,0,0},{0xff,0x93,0xd8,8,0,0}};
     for(int i=0;i<2;++i)if(memcmp((void*)(probe_game_base+sites[i]-6),dispatches[i],6)){
         return probe_fail("boundary_bytes");
     }

@@ -10,7 +10,8 @@ The commands below validate the selected profile and produce comparison reports 
 | File | Purpose |
 |---|---|
 | `active-profile.txt` | Selects the profile used for builds. |
-| `profiles/2026-11-06.json` | Current native-audited build `2ce88d8b…`: 20 methods (adds the projectile hit handler, then the six optional drop-rate hooks of issue #38), 52 referenced fields (adds the tick round trip and the reply's build time for the ordering proof, then the drop-rate fields), four caller sites (adds a second projectile notification). The drop-rate hooks are all or none; a profile without them builds a guard that skips capture. |
+| `profiles/2026-12-07.json` | Candidate for build `c891fd36…` (7 December update): the same 20 methods, 52 fields and four caller sites as `2026-11-06`. Every method moved with its name and size unchanged, every field offset is unchanged, the HP setter's entry reads a vtable slot 0x40 further on, and the notification slot is now `0x8d8`. Native review pending. |
+| `profiles/2026-11-06.json` | Previous native-audited build `2ce88d8b…`: 20 methods (adds the projectile hit handler, then the six optional drop-rate hooks of issue #38), 52 referenced fields (adds the tick round trip and the reply's build time for the ordering proof, then the drop-rate fields), four caller sites (adds a second projectile notification). The drop-rate hooks are all or none; a profile without them builds a guard that skips capture. |
 | `profiles/2026-10-15.json` | Previous native-audited build: 13 methods, 27 referenced fields and three caller sites. |
 | `profiles/2026-11-03.json` | Historical reference for build `b09e1a2d…`, replaced by a game update before review. |
 | `profiles/2026-10-12.json` | Historical comparison reference, assembled from the earlier audited source and metadata. Runtime generation is disabled for it. |
