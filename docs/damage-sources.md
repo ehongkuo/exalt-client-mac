@@ -43,7 +43,7 @@ installed implementation or current numerical damage rates.
 
 `probe/damage_paths.json` stores build-specific method identities, signatures, field facts, caller
 encodings and instruction evidence. It now targets build `c891fd36…` (7 December 2026,
-`compatibility/profiles/2026-12-07.json`, candidate). Addresses in this section are from build
+`compatibility/profiles/2026-12-07.json`). Addresses in this section are from build
 `ad069824…` unless listed under [Builds since 3 November 2026](#builds-since-3-november-2026).
 `probe/map_damage.py` checks the fingerprint and every recorded byte range. With `--dump`, it also
 checks unambiguous metadata identities and field type/storage/offset. It never approves intervention.
